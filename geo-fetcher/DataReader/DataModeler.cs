@@ -7,7 +7,7 @@ using static geo_fetcher.DataReader.DataModeler;
 
 namespace geo_fetcher.DataReader
 {
-    public enum FileType { csv, json, xml};
+    public enum FileType { none, csv, json, xml};
     public class DataModeler
     {
         public Dictionary<string, List<CityInfo>>? city_list;
