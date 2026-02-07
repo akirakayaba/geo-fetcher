@@ -19,10 +19,10 @@ namespace geo_fetcher.DataReader
         public string? city_ascii { get; set; }
 
         [XmlElement("lat")]
-        public float? latitude { get; set; }
+        public float? lat { get; set; }
 
         [XmlElement("lng")]
-        public float? longitude { get; set; }
+        public float? lng { get; set; }
 
         [XmlElement("province_abbrev")]
         public string? province_abbrev { get; set; }

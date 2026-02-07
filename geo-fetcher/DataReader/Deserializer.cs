@@ -80,8 +80,8 @@ namespace geo_fetcher.DataReader
                     cityInfo.id = int.Parse(thisLine[0]);
                     cityInfo.city = thisLine[1];
                     cityInfo.city_ascii = thisLine[2];
-                    cityInfo.latitude = float.Parse(thisLine[3]);
-                    cityInfo.longitude = float.Parse(thisLine[4]);
+                    cityInfo.lat = float.Parse(thisLine[3]);
+                    cityInfo.lng = float.Parse(thisLine[4]);
                     cityInfo.province_abbrev = thisLine[5];
                     cityInfo.province = thisLine[6];
                     cityInfo.capital = thisLine[7];
