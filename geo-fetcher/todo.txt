@@ -1,4 +1,5 @@
-1.complete the parse fucntions in DataModeler
+done : 1.complete the parse fucntions in DataModeler
 2.to complete the statistics methods{city province and general}
 3.to add comments
 4. UI should never exit until told by the user
+5. user should be able to add data to the data files

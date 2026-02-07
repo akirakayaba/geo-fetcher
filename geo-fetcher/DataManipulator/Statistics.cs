@@ -12,8 +12,8 @@ namespace geo_fetcher.DataManipulator
         Dictionary<string, CityInfo> cities;
         public Statistics(string filename, FileType type) {
 
-            DataModeler modeler = new DataModeler();
-            cities = modeler.parse_file(filename, type);
+            //DataModeler modeler = new DataModeler();
+            //cities = modeler.parse_file(filename, type);
         }
 
         /*city methods*/

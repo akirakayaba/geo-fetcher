@@ -2971,7 +2971,7 @@
 		"lng": -114.0144,
 		"province_abbrev": "AB",
 		"province": "Alberta",
-		"capital": 4,
+		"capital": "",
 		"population": 74100,
 		"density": 878.1
 	},
@@ -2983,7 +2983,7 @@
 		"lng": -55.7833,
 		"province_abbrev": "NL",
 		"province": "Newfoundland and Labrador",
-		"capital": 4,
+		"capital": "",
 		"population": 2310,
 		"density": 136.1
 	},
