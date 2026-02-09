@@ -1,4 +1,6 @@
-﻿using geo_fetcher.DataReader;
+﻿using geo_fetcher.Client;
+using geo_fetcher.DataReader;
+using geo_fetcher.Event;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +12,7 @@ namespace geo_fetcher.DataManipulator
     public class Statistics
     {
         Dictionary<string, List<CityInfo>> cities;
+        public EventHandler<PopulationCahangeEvent>? OnPopulationChanged;
         public Statistics(string filename, FileType type) {
 
             DataModeler modeler = new DataModeler();
@@ -179,6 +182,31 @@ namespace geo_fetcher.DataManipulator
 
             Console.WriteLine("Press any key to continue...");
             Console.ReadKey();
+        }
+
+        public void AdjustCityPopulation(string cityName) {
+            var city = FindCity(cityName);
+            if (city == null)
+            {
+                Console.WriteLine("City not found.");
+                return;
+            }
+
+            Console.Write($"Enter new population for {cityName}: ");
+            int newPop = int.Parse(Console.ReadLine()!);
+
+            int oldPop = city.population ?? 0;
+            float oldDensity = city.density ?? 0f;
+
+            city.population = newPop;
+
+            city.density = oldDensity * ((float)newPop / oldPop);
+
+           /*Invoke the oni change*/
+            OnPopulationChanged?.Invoke(this,
+                new PopulationChangeEvent(
+                    $"{cityName} population updated from {oldPop} to {newPop}. New density: {city.density}"
+                ));
         }
         /*province methods*/
         public void ReportAllCities()
