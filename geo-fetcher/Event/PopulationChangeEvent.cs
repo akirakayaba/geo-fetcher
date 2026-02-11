@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 
 namespace geo_fetcher.Event
 {
-    public class PopulationCahangeEvent : EventArgs
+    public class PopulationChangeEvent : EventArgs
     {
         public string message { get; set; }
-        public PopulationCahangeEvent(string message) { 
+        public PopulationChangeEvent(string message) { 
             this.message = message;
         }
     }

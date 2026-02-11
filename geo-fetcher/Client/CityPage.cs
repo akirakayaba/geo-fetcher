@@ -42,7 +42,7 @@ namespace geo_fetcher.Client
                         case 2: stat.ComparePopulationDensity(); break;
                         case 3: stat.ReportDistanceBetweenCities(); break;
                         case 4: stat.ShowCityOnMap(); break;
-                        case 5: stat.AdjustCityPopulation(); break;
+                        case 5: stat.AdjustCityPopulationWrapper(); break;
                         case 6: return;
                     }
                     Console.Clear();

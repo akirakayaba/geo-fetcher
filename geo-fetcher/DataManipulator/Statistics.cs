@@ -1,5 +1,6 @@
 ﻿using geo_fetcher.Client;
 using geo_fetcher.DataReader;
+using geo_fetcher.DataWriter;
 using geo_fetcher.Event;
 using System;
 using System.Collections.Generic;
@@ -12,9 +13,12 @@ namespace geo_fetcher.DataManipulator
     public class Statistics
     {
         Dictionary<string, List<CityInfo>> cities;
-        public EventHandler<PopulationCahangeEvent>? OnPopulationChanged;
+        public EventHandler<PopulationChangeEvent>? OnPopulationChanged;
+        string filename = string.Empty; FileType type = FileType.none;
         public Statistics(string filename, FileType type) {
 
+            this.filename = filename;
+            this.type = type;
             DataModeler modeler = new DataModeler();
             cities = modeler.parse_file(filename, type).OrderBy(c => c.Key).ToDictionary(c => c.Key, c => c.Value);
         }
@@ -183,29 +187,64 @@ namespace geo_fetcher.DataManipulator
             Console.WriteLine("Press any key to continue...");
             Console.ReadKey();
         }
+        public void AdjustCityPopulationWrapper()
+        {
+            Console.Clear();
+            Console.WriteLine("Canadian Cities Information System v1.0     ADJUST CITY POPULATION     Data Format: XML");
+            Console.WriteLine("------------------------------------------------------------------------------------");
+            Console.WriteLine();
 
-        public void AdjustCityPopulation(string cityName) {
+            Console.Write("Enter city name: ");
+            string input = Console.ReadLine() ?? "";
+
+            AdjustCityPopulation(input);
+
+            Console.WriteLine();
+            Console.WriteLine("Press any key to continue...");
+            Console.ReadKey();
+        }
+
+        public void AdjustCityPopulation(string cityName)
+        {
             var city = FindCity(cityName);
             if (city == null)
             {
                 Console.WriteLine("City not found.");
                 return;
             }
+            Console.WriteLine();
+            Console.WriteLine($"Changing the population figure for {city.city}, {city.province}...");
+            Console.WriteLine($"Current Population: {city.population?.ToString("N0")}");
 
-            Console.Write($"Enter new population for {cityName}: ");
-            int newPop = int.Parse(Console.ReadLine()!);
+            Console.Write("Revised Population: ");
+            if (!int.TryParse(Console.ReadLine(), out int newPop))
+            {
+                Console.WriteLine("Invalid population.");
+                return;
+            }
 
             int oldPop = city.population ?? 0;
             float oldDensity = city.density ?? 0f;
 
+            // Update population
             city.population = newPop;
 
-            city.density = oldDensity * ((float)newPop / oldPop);
+            // Recalculate density proportionally
+            if (oldPop > 0)
+                city.density = oldDensity * ((float)newPop / oldPop);
 
-           /*Invoke the oni change*/
+            var filePath = Path.Combine(AppContext.BaseDirectory, "Data", filename);
+            Serializer.SaveToFile(type, filePath, cities);
+
+            Console.WriteLine();
+            Console.WriteLine(
+                $"Population of {city.city}, {city.province} in XML file successfully changed from " +
+                $"{oldPop.ToString("N0")} to {newPop.ToString("N0")}.");
+
+            // Fire event
             OnPopulationChanged?.Invoke(this,
                 new PopulationChangeEvent(
-                    $"{cityName} population updated from {oldPop} to {newPop}. New density: {city.density}"
+                    $"{city.city} population updated from {oldPop:N0} to {newPop:N0}. New density: {city.density}"
                 ));
         }
         /*province methods*/

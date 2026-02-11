@@ -1,2 +1,1 @@
-3.to add comments
-6.AdjustCityPopulation: is to be done in city methods
+3.to add comments and student name left
